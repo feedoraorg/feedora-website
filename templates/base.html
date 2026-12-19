@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if config.extra.noindex %}  <meta name="robots" content="noindex, nofollow">
+{% endif %}  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  <title>{% block title %}Feedora: a self-hosted news reader{% endblock %}</title>
+  <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ get_url(path='fonts/noto-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+  <script src="{{ get_url(path='copy.js', cachebust=true) }}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ get_url(path='/') }}" aria-label="Feedora home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <symbol id="logo" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="7" fill="#ee802f"/>
+            <path d="M4.09 15.82A13.4 13.4 0 0 1 27.91 15.82A13.4 13.4 0 0 1 4.09 15.82Z" fill="#fff"/>
+            <path d="M11.08 13.97A6.42 6.42 0 0 1 20.92 13.97" fill="none" stroke="#ee802f" stroke-width="2.9" stroke-linecap="round"/>
+            <circle cx="16" cy="18.1" r="2.9" fill="#ee802f"/>
+          </symbol>
+          <use href="#logo"/>
+        </svg>
+        <span>Feedora</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="{{ get_url(path='/') }}#features">Features</a></li>
+          <li><a href="{{ get_url(path='/') }}#install">Install</a></li>
+          <li><a href="{{ get_url(path='@/docs/_index.md') }}"{% if current_path and "/docs/" in current_path %} aria-current="page"{% endif %}>Docs</a></li>
+          <li><a href="{{ get_url(path='/') }}#support">Support</a></li>
+          <li><a href="https://github.com/feedoraorg/feedora">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{% block main %}{% endblock main %}
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#logo"/></svg>
+        <span>Feedora · Free software under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a></span>
+      </p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="{{ get_url(path='@/docs/_index.md') }}">Documentation</a></li>
+          <li><a href="https://github.com/feedoraorg/feedora">Source code</a></li>
+          <li><a href="https://github.com/sponsors/feedoraorg">Sponsor</a></li>
+          <li><a href="#main">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

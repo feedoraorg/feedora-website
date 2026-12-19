@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{% set current = page | default(value=section) %}{{ current.title }} · Feedora documentation{% endblock title %}
+{% block main %}
+{% set current = page | default(value=section) %}
+{% set docs = get_section(path="docs/_index.md") %}
+{# The page's own "# Title" is its h1; the table of contents lists the headings under it. #}
+{% set headings = current.toc %}{% if headings | length == 1 and headings[0].level == 1 %}{% set headings = headings[0].children %}{% endif %}
+    <div class="docs wrap">
+      <nav class="docs-nav" aria-label="Documentation">
+        <div>
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="{{ docs.permalink }}"{% if current.path == docs.path %} aria-current="page"{% endif %}>Overview</a></li>
+            {%- for p in docs.pages %}
+            <li>
+              <a href="{{ p.permalink }}"{% if current.path == p.path %} aria-current="page"{% endif %}>{{ p.title }}</a>
+              {%- if current.path == p.path and headings | length > 1 %}
+              <ul class="docs-toc" aria-label="On this page">
+                {%- for h in headings %}
+                <li><a href="{{ h.permalink }}">{{ h.title }}</a></li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </nav>
+      <article class="prose">
+        {{ current.content | safe }}
+        {%- if page %}
+        <nav class="page-end" aria-label="Previous and next pages">
+          {%- if page.lower %}
+          <a class="previous" href="{{ page.lower.permalink }}" rel="prev"><span>Previous</span> <strong>{{ page.lower.title }}</strong></a>
+          {%- else %}
+          <a class="previous" href="{{ docs.permalink }}" rel="prev"><span>Previous</span> <strong>Overview</strong></a>
+          {%- endif %}
+          {%- if page.higher %}
+          <a class="next" href="{{ page.higher.permalink }}" rel="next"><span>Next</span> <strong>{{ page.higher.title }}</strong></a>
+          {%- endif %}
+        </nav>
+        {%- endif %}
+        <p class="edit"><a href="{{ config.extra.docs_source }}{% if page %}{{ page.components | last }}.md{% else %}README.md{% endif %}">Edit this page on GitHub</a></p>
+      </article>
+    </div>
+{% endblock main %}

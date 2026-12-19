@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block main %}
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <svg class="mark" width="88" height="88" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="mark-inset"><rect x="1" y="1" width="30" height="30" rx="6"/></clipPath>
+          <path id="mark-arc" d="M11.08 13.97A6.42 6.42 0 0 1 20.92 13.97" fill="none" stroke="#ee802f" stroke-linecap="round"/>
+        </defs>
+        <rect width="32" height="32" rx="7" fill="#ee802f"/>
+        <g clip-path="url(#mark-inset)">
+          <path class="eye" d="M4.09 15.82A13.4 13.4 0 0 1 27.91 15.82A13.4 13.4 0 0 1 4.09 15.82Z" fill="#fff"/>
+        </g>
+        <circle class="seed" cx="16" cy="18.1" r="2.9" fill="#ee802f"/>
+        <use class="wave" href="#mark-arc" stroke-width="2.9"/>
+        <use class="echo" href="#mark-arc" stroke-width="1.45"/>
+      </svg>
+      <h1 id="hero-title">Stay informed without reading everything.</h1>
+      <div class="hero-text">
+        <p class="lead"><strong>Feedora is a free, open-source news reader for one person.</strong> It collects your feeds, newsletters and sites, keeps the full text of every article, and uses AI to rank, summarize and read aloud what it collects. It runs on your own server, and your data stays there.</p>
+        <div class="actions">
+          <a class="button" href="#install">Install with Docker</a>
+          <a class="more" href="#features">See what it does <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="status">In development. The first public release will be version 1.0.</p>
+      </div>
+    </section>
+
+    <figure class="preview wrap">
+      <div class="sketch" aria-hidden="true">
+        <div class="side"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="list"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="read"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figcaption>The sidebar, the article list and the reader. Screenshots of the app will replace this sketch.</figcaption>
+    </figure>
+
+    <section class="section wrap" id="features" aria-labelledby="features-title">
+      <p class="label">What it does</p>
+      <h2 id="features-title">Everything you follow, in one calm place</h2>
+      <p class="intro">Feedora replaces a classic feed reader, on your computer and your phone, and adds what a reader can do once it has the full text of every article.</p>
+      <ul class="features">
+        <li>
+          <h3>Follow anything with an address</h3>
+          <p>Paste a feed, a web page, a channel or an account, and Feedora finds what to read. For a page without a feed, an AI model writes the rules that read it, once; you check what they find before adding it.</p>
+        </li>
+        <li>
+          <h3>Keep every article</h3>
+          <p>The readable text of each article is kept in a searchable archive, and searches can be saved as views. Filters hide what you don't want to see, and never delete it.</p>
+        </li>
+        <li>
+          <h3>Read what matters first</h3>
+          <p>The same story from several sources shows once. Your own topics group your articles, and a ranking learns from your thumbs up and down. All of it is computed on your server.</p>
+        </li>
+        <li>
+          <h3>Summaries, translations, chat</h3>
+          <p>Ask for a summary of an article or of its discussion, a translation, or a conversation about it, with the AI provider you choose. Nothing is sent until you ask, unless you turn on automatic summaries for a source.</p>
+        </li>
+        <li>
+          <h3>Digests you can listen to</h3>
+          <p>Get a digest of any list, or of the articles you pick, as text or audio. Listen reads articles, summaries and digests aloud with your device's own voice, for free. Podcasts and videos play in place.</p>
+        </li>
+        <li>
+          <h3>At home on phone and desktop</h3>
+          <p>An installable web app with keyboard shortcuts, light and dark themes, and an interface in 20 languages. Highlight passages, add notes, and find them again later.</p>
+        </li>
+      </ul>
+      <div class="sources">
+        <h3>Reads from</h3>
+        <ul>
+          <li>RSS and Atom</li>
+          <li>Web pages</li>
+          <li>YouTube</li>
+          <li>Podcasts</li>
+          <li>Hacker News</li>
+          <li>Reddit</li>
+          <li>X accounts</li>
+          <li>Facebook Pages</li>
+          <li>Google News</li>
+          <li>Email newsletters</li>
+          <li>OPML import</li>
+        </ul>
+        <p>Reddit and sites you sign in to need the optional browser container. Feedora never stores your passwords or cookies.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" id="ai" aria-labelledby="ai-title">
+      <header>
+        <p class="label">AI on your terms</p>
+        <h2 id="ai-title">Local by default, cloud only to write</h2>
+        <p class="intro">Feedora sorts and connects your articles on your own machine. A language model is used only to write text, and only the one you set up.</p>
+      </header>
+      <div>
+        <div class="where">
+          <div>
+            <h3>On your server</h3>
+            <ul>
+              <li>Ranking</li>
+              <li>Topics</li>
+              <li>Merging duplicate stories</li>
+              <li>Search, by words and by meaning</li>
+            </ul>
+          </div>
+          <div>
+            <h3>With your AI provider</h3>
+            <ul>
+              <li>Summaries and translations</li>
+              <li>Chat about an article</li>
+              <li>Text and audio digests</li>
+              <li>Topic suggestions</li>
+              <li>Reading rules for sites without a feed</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Any OpenAI-compatible provider works, in the cloud or running locally. When you use a cloud provider, it receives the text it works on, such as the article you ask it to summarize.</p>
+        <p class="note">Feedora shows what each model used and an estimate of its cost, month by month. It has no spending cap of its own: set a limit or prepaid credit with your provider, and Feedora says clearly when that limit is reached.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" id="data" aria-labelledby="data-title">
+      <header>
+        <p class="label">Your data</p>
+        <h2 id="data-title">Everything stays on your server</h2>
+      </header>
+      <dl class="facts">
+        <div>
+          <dt>No tracking</dt>
+          <dd>No telemetry, no analytics and no update checks. Feedora talks only to your sources, to the AI provider you set up, and once to Hugging Face, to download the model it uses to compare articles.</dd>
+        </div>
+        <div>
+          <dt>One folder</dt>
+          <dd>Your articles, settings and history live in one SQLite database in <code>/data</code>, next to the models Feedora uses. Back it up like any other file.</dd>
+        </div>
+        <div>
+          <dt>Yours to take</dt>
+          <dd>Download a copy of the database at any time, export your sources as OPML, or publish any list as a private Atom feed for another reader.</dd>
+        </div>
+        <div>
+          <dt>Nothing lost silently</dt>
+          <dd>Filters hide and never delete. Anything that deletes data asks first.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section wrap split" id="install" aria-labelledby="install-title">
+      <header>
+        <p class="label">Self-hosting</p>
+        <h2 id="install-title">One container, one command</h2>
+        <p class="intro">Feedora runs as a single Docker container on amd64 or arm64, and is comfortable on a small machine such as an Intel N150.</p>
+      </header>
+      <div>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Save a Compose file</h3>
+              <p>With Docker Engine 25 or later, save this as <code>compose.yaml</code>.</p>
+              <div class="code">
+                <pre tabindex="0" role="region" aria-label="compose.yaml"><code>services:
+  feedora:
+    image: ghcr.io/feedoraorg/feedora:latest
+    container_name: feedora
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - data:/data
+
+volumes:
+  data:</code></pre>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Start it</h3>
+              <div class="code">
+                <pre tabindex="0" role="region" aria-label="Start command"><code>docker compose up -d</code></pre>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Create your account</h3>
+              <p>Open port 8080 in your browser and enter the one-time setup code from the logs. Nothing else needs to be set: everything else is a setting in the app.</p>
+              <div class="code">
+                <pre tabindex="0" role="region" aria-label="Show the setup code"><code>docker logs feedora</code></pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="note"><a href="{{ get_url(path='@/docs/install.md') }}">The full installation guide</a> covers configuration, the reverse proxy, backups and the optional browser.</p>
+        <p class="aside">Until the security review planned for 1.0, keep Feedora behind a reverse proxy with TLS, on a private network such as a VPN.</p>
+      </div>
+    </section>
+
+    <section class="section wrap support" id="support" aria-labelledby="support-title">
+      <p class="label">Support</p>
+      <h2 id="support-title">Free, and staying free</h2>
+      <p>Feedora is free software under the AGPL-3.0 license, with no paid plan and no paid tier. It is made by an independent maintainer. If it is useful to you, a donation helps pay for its development.</p>
+      <p>Bug reports and ideas are welcome as issues on GitHub.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/sponsors/feedoraorg">Sponsor Feedora</a>
+        <a class="more" href="https://github.com/feedoraorg/feedora/issues">Report a problem <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+{% endblock main %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page not found · Feedora{% endblock title %}
+{% block main %}
+    <section class="hero wrap" aria-labelledby="not-found-title">
+      <p class="label">404</p>
+      <h1 id="not-found-title">This page doesn't exist.</h1>
+      <div class="hero-text">
+        <p class="lead">It may have moved when the documentation changed.</p>
+        <div class="actions">
+          <a class="button" href="{{ get_url(path='/') }}">Home</a>
+          <a class="more" href="{{ get_url(path='@/docs/_index.md') }}">Documentation <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+{% endblock main %}
