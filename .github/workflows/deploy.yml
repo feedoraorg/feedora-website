@@ -1,7 +1,7 @@
 name: Deploy
 
 # feedora.org: the site built with Zola and published to the Cloudflare Pages
-# project `feedora-website`. The documentation comes from the code repository's
+# project `feedora`. The documentation comes from the code repository's
 # `docs/` (private until 1.0), read with the FEEDORA_DOCS_TOKEN secret. Nothing
 # is published until CLOUDFLARE_API_TOKEN and FEEDORA_DOCS_TOKEN exist.
 on:
@@ -57,4 +57,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
-          command: pages deploy public --project-name=feedora-website --branch=main --commit-dirty=true
+          command: pages deploy public --project-name=feedora --branch=main --commit-dirty=true
