@@ -2,7 +2,9 @@ name: Deploy
 
 # feedora.org: the site built with Zola and published to the Cloudflare Pages
 # project `feedora`. The documentation comes from the code repository's
-# `docs/` (private until 1.0), read with the FEEDORA_DOCS_TOKEN secret. Nothing
+# `docs/` (private until 1.0), read with the FEEDORA_DOCS_TOKEN secret, with the
+# layouts of X and Facebook that installed Feedoras download when one of them
+# changes its page (/layouts/1.json): run this workflow after changing them. Nothing
 # is published until CLOUDFLARE_API_TOKEN and FEEDORA_DOCS_TOKEN exist.
 on:
   push:
@@ -41,7 +43,9 @@ jobs:
           repository: feedoraorg/feedora
           token: ${{ secrets.FEEDORA_DOCS_TOKEN }}
           path: feedora
-          sparse-checkout: docs
+          sparse-checkout: |
+            docs
+            backend/feedora/sources
       - name: Build the site
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.FEEDORA_DOCS_TOKEN != '' }}
         run: |
@@ -49,6 +53,8 @@ jobs:
           echo "${ZOLA_SHA256}  $RUNNER_TEMP/zola.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/zola.tar.gz" -C "$RUNNER_TEMP" zola
           python3 tools/fetch_docs.py feedora/docs
+          mkdir -p static/layouts
+          cp feedora/backend/feedora/sources/layouts.json static/layouts/1.json
           "$RUNNER_TEMP/zola" build
       - name: Publish the site
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.FEEDORA_DOCS_TOKEN != '' }}
