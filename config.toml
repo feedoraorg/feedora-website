@@ -1,7 +1,7 @@
 # Built with Zola 0.23.6 (pinned: a newer version can change the template syntax).
 base_url = "https://feedora.org"
 title = "Feedora"
-description = "Feedora is a free, open-source news reader for one person. It runs on your own server and uses AI to rank, summarize and read aloud what you follow."
+description = "Feedora is a personal, self-hosted news reader. It is free and open source, and uses AI to sort, summarize, translate and read aloud what you follow."
 default_language = "en"
 compile_sass = false
 minify_html = false
@@ -14,6 +14,11 @@ generate_robots_txt = true
 smart_punctuation = true
 external_links_no_referrer = true
 insert_anchor_links = "none"
+
+# Classes, since the site's policy refuses inline styles; site.css colors them.
+[markdown.highlighting]
+style = "class"
+theme = "github-dark"
 
 [extra]
 # Keep search engines away until the public release.

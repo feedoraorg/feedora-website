@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
-  <title>{% block title %}Feedora: a self-hosted news reader{% endblock %}</title>
+  <title>{% block title %}Feedora: a personal, self-hosted news reader{% endblock %}</title>
   <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
   <link rel="preload" href="{{ get_url(path='fonts/noto-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
@@ -18,7 +18,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="bar wrap">
       <a class="brand" href="{{ get_url(path='/') }}" aria-label="Feedora home">
         <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <symbol id="logo" viewBox="0 0 32 32">
@@ -47,19 +47,18 @@
 {% block main %}{% endblock main %}
   </main>
 
-
   <footer class="site-footer">
-    <div class="wrap">
-      <p>
-        <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#logo"/></svg>
-        <span>Feedora · Free software under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a></span>
-      </p>
-      <nav aria-label="Footer">
+    <div class="bar wrap">
+      <a class="brand" href="{{ get_url(path='/') }}" aria-label="Feedora home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#logo"/></svg>
+        <span>Feedora</span>
+      </a>
+      <nav class="nav" aria-label="Footer">
         <ul>
-          <li><a href="{{ get_url(path='@/docs/_index.md') }}">Documentation</a></li>
-          <li><a href="https://github.com/feedoraorg/feedora">Source code</a></li>
-          <li><a href="https://github.com/sponsors/feedoraorg">Sponsor</a></li>
-          <li><a href="#main">Back to top</a></li>
+          <li><a href="{{ get_url(path='@/docs/_index.md') }}">Docs</a></li>
+          <li><a href="https://demo.feedora.org">Demo</a></li>
+          <li><a href="https://github.com/feedoraorg/feedora">GitHub</a></li>
+          <li><a href="https://www.gnu.org/licenses/agpl-3.0.html">License</a></li>
         </ul>
       </nav>
     </div>
