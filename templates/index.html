@@ -173,7 +173,7 @@
           </div>
           <div>
             <dt>Other models</dt>
-            <dd>Most open embedding models also work, such as EmbeddingGemma or Qwen3 Embedding. They are optional, and need more time and memory.</dd>
+            <dd>The built-in model offers the best balance of quality, speed and memory. Most open embedding models also work, such as EmbeddingGemma or Qwen3 Embedding, but they are less tested.</dd>
           </div>
         </dl>
         </div>
@@ -291,10 +291,10 @@
         </ol>
         <div class="group">
           <h3>Optional: the signed-in browser</h3>
-          <p class="note">Some sites refuse feed readers, such as Reddit, or show their pages only when you are signed in, such as your X home page. A second container, a Chromium that Feedora controls, reads them. Everything else works without it.</p>
+          <p class="note">Some sites refuse feed readers, such as Reddit, or load their posts with JavaScript, such as X. Some also need you to sign in, for example to summarize a Reddit discussion. A second container, a Chromium that Feedora controls, reads them. Everything else works without it.</p>
           <ul class="points">
             <li><strong>Add it.</strong> Put this service and its volume in your Compose file, then run <code>docker compose up -d</code> again. Feedora finds it by itself.</li>
-            <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. A public subreddit or X account needs no sign-in.</li>
+            <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. A public subreddit or an X account needs no sign-in.</li>
             <li><strong>What it needs.</strong> About 1&nbsp;GB more disk space, and up to 1&nbsp;GB more memory while it reads a page. Plan for 4&nbsp;GB of RAM in total.</li>
             <li><strong>Your sign-ins.</strong> They stay in the browser’s own volume. Feedora never sees or stores a password or a cookie.</li>
           </ul>
@@ -390,7 +390,7 @@
           <path shape-rendering="crispEdges" fill="#2a201d" d="M8 11h3v1h-3zM13 11h3v1h-3z"/>
           <path shape-rendering="crispEdges" fill="#a0523c" d="M14 16h1v1h-1zM10 17h4v1h-4z"/>
         </svg>
-        <p>I am a developer, and I originally designed Feedora for my own use. It is written with the help of AI, and I keep reviewing and testing it.</p>
+        <p>As a developer, I originally designed Feedora for my own use. It is written with the help of AI, and I keep reviewing and testing it.</p>
         <p>It is free, with no pricing plan. Reporting a problem or sharing an idea helps. Donations are welcome too: they go toward the time I spend on it and the cost of developing it with AI.</p>
         <div class="actions">
           <a class="button" href="https://github.com/feedoraorg/feedora/issues">Report a problem</a>

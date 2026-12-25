@@ -92,10 +92,13 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 }
 .skip:focus { translate: none; }
 
-/* Header and footer: the same bar. On phones the logo stands alone, so everything fits on one line. */
+/* The header's bar. On phones the logo stands alone, so everything fits on one line. */
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; min-block-size: var(--bar); }
 .site-header { background: var(--paper); border-block-end: 1px solid var(--line); }
-.site-footer { border-block-start: 1px solid var(--line); }
+.site-footer { padding-block: 1.5rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .8125rem; line-height: 1.6; text-align: center; }
+.site-footer p { text-wrap: balance; }
+.site-footer a { color: inherit; }
+.site-footer a:hover { color: var(--accent); }
 /* Below 22rem (a very narrow or strongly zoomed page) nothing stays in place: the text needs the room. */
 @media (min-width: 22rem) { .site-header { position: sticky; inset-block-start: 0; z-index: 2; } }
 .brand {

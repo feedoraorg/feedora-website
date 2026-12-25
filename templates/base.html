@@ -34,9 +34,9 @@
       <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="{{ get_url(path='/') }}#features">Features</a></li>
+          <li><a href="https://demo.feedora.org">Demo</a></li>
           <li><a href="{{ get_url(path='/') }}#install">Install</a></li>
           <li><a href="{{ get_url(path='@/docs/_index.md') }}"{% if current_path and "/docs/" in current_path %} aria-current="page"{% endif %}>Docs</a></li>
-          <li><a href="{{ get_url(path='/') }}#support">Support</a></li>
           <li><a href="https://github.com/feedoraorg/feedora">GitHub</a></li>
         </ul>
       </nav>
@@ -47,21 +47,9 @@
 {% block main %}{% endblock main %}
   </main>
 
+  {# The name links to the contact address, written as character codes: spam robots miss it, browsers read it. #}
   <footer class="site-footer">
-    <div class="bar wrap">
-      <a class="brand" href="{{ get_url(path='/') }}" aria-label="Feedora home">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#logo"/></svg>
-        <span>Feedora</span>
-      </a>
-      <nav class="nav" aria-label="Footer">
-        <ul>
-          <li><a href="{{ get_url(path='@/docs/_index.md') }}">Docs</a></li>
-          <li><a href="https://demo.feedora.org">Demo</a></li>
-          <li><a href="https://github.com/feedoraorg/feedora">GitHub</a></li>
-          <li><a href="https://www.gnu.org/licenses/agpl-3.0.html">License</a></li>
-        </ul>
-      </nav>
-    </div>
+    <p class="wrap">Feedora is a project by <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#102;&#101;&#101;&#100;&#111;&#114;&#97;&#46;&#111;&#114;&#103;">Khaled Lakehal</a>, under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL 3.0 license</a>. This site is hosted by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
   </footer>
 
 </body>
