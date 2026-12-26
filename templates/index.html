@@ -262,7 +262,7 @@
     <span class="k">container_name</span><span class="p">:</span> <span class="s">feedora</span>
     <span class="k">restart</span><span class="p">:</span> <span class="s">unless-stopped</span>
     <span class="k">ports</span><span class="p">:</span>
-      <span class="p">-</span> <span class="s">"8080:8080"</span>  <span class="p"># change the first 8080 to use another port</span>
+      <span class="p">-</span> <span class="s">"127.0.0.1:8080:8080"</span>  <span class="p"># this machine only; change the first 8080 for another port</span>
     <span class="k">volumes</span><span class="p">:</span>
       <span class="p">-</span> <span class="s">data:/data</span>
 
@@ -282,7 +282,8 @@
           <li>
             <div>
               <h3>Create your account</h3>
-              <p>Open your server’s address in your browser, with port 8080 or the one you chose, and enter the one-time setup code from the logs. Nothing else needs to be set: everything else is a setting in the app.</p>
+              <p>On the machine that runs Feedora, open <code>http://localhost:8080</code> in Chrome, Edge or Firefox. On a server, put it behind a <a href="/docs/reverse-proxy/">reverse proxy</a> and open its HTTPS address: browsers refuse the sign-in cookie over plain HTTP. <a href="/docs/reverse-proxy/#without-a-reverse-proxy">Without a reverse proxy</a>, the guide shows simpler ways.</p>
+              <p>Enter the one-time setup code from the logs. Nothing else needs to be set: everything else is a setting in the app.</p>
               <div class="code">
                 <pre tabindex="0" role="region" aria-label="Show the setup code"><code><span class="k">docker</span> logs feedora</code></pre>
               </div>
