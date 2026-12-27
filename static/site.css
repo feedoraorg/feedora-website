@@ -247,7 +247,7 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .prose ul, .prose ol { padding-inline-start: 1.25rem; }
 .prose li + li { margin-block-start: .35rem; }
 .prose li > * + * { margin-block-start: .75rem; }
-.prose li:has(pre) + li { margin-block-start: 1.25rem; }
+.prose li:has(pre, table) + li { margin-block-start: 1.25rem; }
 .prose li::marker { color: var(--accent); }
 .prose pre { padding: 1rem 1.125rem; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); line-height: 1.6; tab-size: 2; }
 .prose .code pre { padding-inline-end: 5rem; }
