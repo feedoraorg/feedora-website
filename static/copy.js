@@ -1,4 +1,4 @@
-// The only script: a Copy button on each code block. Without it, the code stays selectable text.
+// A Copy button on each code block. Without it, the code stays selectable text.
 if (navigator.clipboard) {
   const status = document.createElement('p');
   status.className = 'visually-hidden';
