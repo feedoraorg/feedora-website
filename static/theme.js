@@ -1,43 +1,76 @@
-// The theme button in the header switches between light and dark. The site follows the system until then.
+// The theme button in the header: system (the default), light or dark. Only light or dark is kept, in this browser.
+const root = document.documentElement;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function savedTheme() {
   try {
-    return localStorage.getItem('theme');
+    const saved = localStorage.getItem('theme');
+    return saved === 'light' || saved === 'dark' ? saved : 'system';
   } catch {
-    return null; // storage is blocked: a choice lasts until the page closes
+    return 'system'; // storage is blocked: a choice lasts until the page closes
   }
 }
 
-/** Shows 'light' or 'dark', or the system's theme for anything else. */
+function saveTheme(theme) {
+  try {
+    if (theme === 'system') localStorage.removeItem('theme');
+    else localStorage.setItem('theme', theme);
+  } catch {}
+}
+
+const systemTheme = () => (systemDark.matches ? 'dark' : 'light');
+const opposite = (theme) => (theme === 'dark' ? 'light' : 'dark');
+
 function showTheme(theme) {
-  const chosen = theme === 'light' || theme === 'dark';
-  if (chosen) document.documentElement.dataset.theme = theme;
-  else delete document.documentElement.dataset.theme;
+  if (theme === 'system') delete root.dataset.theme;
+  else root.dataset.theme = theme;
   // The color of the browser's own bar.
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
     const { scheme } = meta.dataset;
-    if (chosen) meta.media = scheme === theme ? 'all' : 'not all';
-    else meta.media = `(prefers-color-scheme: ${scheme})`;
+    if (theme === 'system') meta.media = `(prefers-color-scheme: ${scheme})`;
+    else meta.media = scheme === theme ? 'all' : 'not all';
   }
+  const button = document.querySelector('.theme');
+  if (button) button.title = button.ariaLabel = `Theme: ${theme}`;
 }
 
-showTheme(savedTheme());
+/** Shows a theme in a circle that grows from the button (site.css stops the browser's own fade). */
+async function reveal(theme, button) {
+  const box = button.getBoundingClientRect();
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  try {
+    await document.startViewTransition(() => showTheme(theme)).ready;
+  } catch {
+    return; // skipped, by a second click for example: the theme has changed all the same
+  }
+  root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+    { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
+  );
+}
+
+let theme = savedTheme();
+showTheme(theme);
 
 document.addEventListener('click', ({ target }) => {
-  if (!target.closest('.theme')) return;
-  const system = systemDark.matches ? 'dark' : 'light';
-  const shown = document.documentElement.dataset.theme ?? system;
-  const next = shown === 'dark' ? 'light' : 'dark';
-  // Back on the system's theme: follow it again, and keep nothing.
-  showTheme(next === system ? null : next);
-  try {
-    if (next === system) localStorage.removeItem('theme');
-    else localStorage.setItem('theme', next);
-  } catch {}
+  const button = target.closest('.theme');
+  if (!button) return;
+  const before = theme === 'system' ? systemTheme() : theme;
+  // From system to the other theme first, so that the first press always shows; then the system's own, then system.
+  if (theme === 'system') theme = opposite(systemTheme());
+  else if (theme === systemTheme()) theme = 'system';
+  else theme = systemTheme();
+  saveTheme(theme);
+  const after = theme === 'system' ? systemTheme() : theme;
+  if (after !== before && document.startViewTransition && !reducedMotion.matches) reveal(theme, button);
+  else showTheme(theme);
 });
 
-// The Back button can bring back a page left before the last choice.
+// The button's name, once it is there. Also when the Back button brings back a page left before the last choice.
 addEventListener('pageshow', ({ persisted }) => {
-  if (persisted) showTheme(savedTheme());
+  if (persisted) theme = savedTheme();
+  showTheme(theme);
 });
