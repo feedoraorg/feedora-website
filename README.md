@@ -8,7 +8,7 @@ Source of [feedora.org](https://feedora.org): the homepage and the documentation
 - `version.txt`: not stored here. `tools/fetch_docs.py` writes Feedora's version there, from the code repository's `backend/pyproject.toml`, and the home page shows it. Run the Deploy workflow after each release.
 - `static/layouts/1.json`: not stored here either. The deploy workflow copies the code repository's `backend/feedora/sources/layouts.json` there: where X and Facebook put their data in their pages. Installed Feedoras download it when one of them changes its page, so run the workflow after that file changes.
 
-The site makes no request to another site, sets no cookie and has no analytics. A theme chosen in the header is kept in the visitor's browser; the default, System, keeps nothing.
+The site makes no request to another site, sets no cookie and has no analytics. The theme button keeps a choice in the visitor's browser only while it differs from the system's theme.
 
 ## Build
 

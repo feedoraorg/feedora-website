@@ -1,38 +1,43 @@
-// The theme list in the header: System (the default), Light or Dark. Only a chosen Light or Dark is kept, in this browser.
+// The theme button in the header switches between light and dark. The site follows the system until then.
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
 function savedTheme() {
   try {
-    const saved = localStorage.getItem('theme');
-    return saved === 'light' || saved === 'dark' ? saved : 'system';
+    return localStorage.getItem('theme');
   } catch {
-    return 'system'; // storage is blocked: a choice lasts until the page closes
+    return null; // storage is blocked: a choice lasts until the page closes
   }
 }
 
+/** Shows 'light' or 'dark', or the system's theme for anything else. */
 function showTheme(theme) {
-  if (theme === 'system') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
+  const chosen = theme === 'light' || theme === 'dark';
+  if (chosen) document.documentElement.dataset.theme = theme;
+  else delete document.documentElement.dataset.theme;
   // The color of the browser's own bar.
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
     const { scheme } = meta.dataset;
-    if (theme === 'system') meta.media = `(prefers-color-scheme: ${scheme})`;
-    else meta.media = scheme === theme ? 'all' : 'not all';
+    if (chosen) meta.media = scheme === theme ? 'all' : 'not all';
+    else meta.media = `(prefers-color-scheme: ${scheme})`;
   }
 }
 
 showTheme(savedTheme());
 
-document.addEventListener('change', ({ target }) => {
-  if (!target.matches('.theme select')) return;
-  showTheme(target.value);
+document.addEventListener('click', ({ target }) => {
+  if (!target.closest('.theme')) return;
+  const system = systemDark.matches ? 'dark' : 'light';
+  const shown = document.documentElement.dataset.theme ?? system;
+  const next = shown === 'dark' ? 'light' : 'dark';
+  // Back on the system's theme: follow it again, and keep nothing.
+  showTheme(next === system ? null : next);
   try {
-    if (target.value === 'system') localStorage.removeItem('theme');
-    else localStorage.setItem('theme', target.value);
+    if (next === system) localStorage.removeItem('theme');
+    else localStorage.setItem('theme', next);
   } catch {}
 });
 
-// Also when the Back button brings back a page left before the last choice.
-addEventListener('pageshow', () => {
-  const theme = savedTheme();
-  showTheme(theme);
-  document.querySelector('.theme select').value = theme;
+// The Back button can bring back a page left before the last choice.
+addEventListener('pageshow', ({ persisted }) => {
+  if (persisted) showTheme(savedTheme());
 });

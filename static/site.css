@@ -106,12 +106,10 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 @media (min-width: 40rem) { .nav a { font-size: var(--small); } }
 @media (max-width: 39.99rem) { .brand span { display: none; } }
-/* The theme: a native list, transparent over its icon. It needs the script, so it is hidden without one. */
-.theme { display: none; position: relative; place-items: center; min-block-size: 44px; min-inline-size: 28px; color: var(--ink); }
+/* The theme button needs the script, so it is hidden without one. */
+.theme { display: none; place-items: center; min-block-size: 44px; min-inline-size: 28px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 @media (scripting: enabled) { .theme { display: grid; } }
 .theme:hover { color: var(--accent); }
-.theme:has(:focus-visible) { outline: 2px solid var(--accent); border-radius: 2px; }
-.theme select { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; font: inherit; cursor: pointer; }
 /* Small phones: tighter, to stay on one line. Below 22.5rem the links take a second line, under the logo and the theme. */
 @media (max-width: 24.99rem) {
   .bar { column-gap: .5rem; }
