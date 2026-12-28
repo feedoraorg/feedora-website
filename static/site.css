@@ -65,6 +65,7 @@ p, li, dd { text-wrap: pretty; }
 a { color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .2em; }
 a:hover { color: var(--accent-hover); text-decoration-thickness: .12em; }
 /* The header and the section heading stay in view: jumps and keyboard focus stop below them. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 [id] { scroll-margin-block-start: var(--bar); }
 a, button, pre { scroll-margin-block-start: 9rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }

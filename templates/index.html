@@ -256,7 +256,7 @@
           <li>
             <div>
               <h3>Save a Compose file</h3>
-              <p>With Docker 20.10.10 or later, save this as <code>compose.yaml</code>.</p>
+              <p>With Docker 20.10.10 or later, save this as <a href="https://github.com/feedoraorg/feedora/blob/v{{ load_data(path="version.txt") | trim }}/compose.yaml"><code>compose.yaml</code></a>.</p>
               <div class="code">
                 <pre tabindex="0" role="region" aria-label="compose.yaml"><code><span class="k">services</span><span class="p">:</span>
   <span class="k">feedora</span><span class="p">:</span>
@@ -270,8 +270,21 @@
     <span class="k">volumes</span><span class="p">:</span>
       <span class="p">-</span> <span class="s">data:/data</span>
 
+<span class="p">  # The signed-in browser (optional). Remove the # to add it.</span>
+<span class="p">  # feedora-browser:</span>
+<span class="p">  #   image: ghcr.io/feedoraorg/feedora-browser:latest</span>
+<span class="p">  #   container_name: feedora-browser</span>
+<span class="p">  #   restart: unless-stopped</span>
+<span class="p">  #   shm_size: 2g</span>
+<span class="p">  #   mem_limit: 3g</span>
+<span class="p">  #   logging:</span>
+<span class="p">  #     driver: local</span>
+<span class="p">  #   volumes:</span>
+<span class="p">  #     - browser-data:/profile</span>
+
 <span class="k">volumes</span><span class="p">:</span>
-  <span class="k">data</span><span class="p">:</span></code></pre>
+  <span class="k">data</span><span class="p">:</span>
+  <span class="p"># browser-data:</span></code></pre>
               </div>
             </div>
           </li>
@@ -298,25 +311,11 @@
           <h3>Optional: the signed-in browser</h3>
           <p class="note">Some sites refuse feed readers, such as Reddit, or load their posts with JavaScript, such as X. Some also need you to sign in, for example to summarize a Reddit discussion. A second container, a Chromium that Feedora controls, reads them. Everything else works without it.</p>
           <ul class="points">
-            <li><strong>Add it.</strong> Put this service and its volume in your Compose file, then run <code>docker compose up -d</code> again. Feedora finds it by itself.</li>
+            <li><strong>Add it.</strong> In the Compose file above, remove the <code>#</code> in front of the browser’s lines and of <code>browser-data</code>, then run <code>docker compose up -d</code> again. Feedora finds it by itself.</li>
             <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. A public subreddit or an X account needs no sign-in.</li>
             <li><strong>What it needs.</strong> About 1&nbsp;GB more disk space, and up to 1&nbsp;GB more memory while it reads a page. Plan for 4&nbsp;GB of RAM in total. Reddit also needs an AI provider.</li>
             <li><strong>Your sign-ins.</strong> They stay in the browser’s own volume. Feedora never sees or stores a password or a cookie.</li>
           </ul>
-          <div class="code">
-            <pre tabindex="0" role="region" aria-label="Compose file additions for the signed-in browser"><code><span class="k">services</span><span class="p">:</span>
-  <span class="k">feedora-browser</span><span class="p">:</span>
-    <span class="k">image</span><span class="p">:</span> <span class="s">ghcr.io/feedoraorg/feedora-browser:latest</span>
-    <span class="k">container_name</span><span class="p">:</span> <span class="s">feedora-browser</span>
-    <span class="k">restart</span><span class="p">:</span> <span class="s">unless-stopped</span>
-    <span class="k">shm_size</span><span class="p">:</span> <span class="s">2g</span>   <span class="p"># shared memory for Chromium</span>
-    <span class="k">mem_limit</span><span class="p">:</span> <span class="s">3g</span>  <span class="p"># maximum memory</span>
-    <span class="k">volumes</span><span class="p">:</span>
-      <span class="p">-</span> <span class="s">browser-data:/profile</span>
-
-<span class="k">volumes</span><span class="p">:</span>
-  <span class="k">browser-data</span><span class="p">:</span></code></pre>
-          </div>
           <p class="note"><a href="{{ get_url(path='@/docs/signed-in-browser.md') }}">More about the signed-in browser</a></p>
         </div>
         <p class="note"><a href="{{ get_url(path='@/docs/install.md') }}">The full installation guide</a> covers updates, the reverse proxy and backups.</p>
@@ -354,7 +353,7 @@
             </div>
             <div>
               <dt>Dependencies</dt>
-              <dd>About 20 libraries used directly, server and interface together.</dd>
+              <dd>About 20 libraries used directly, backend and frontend together.</dd>
             </div>
           </dl>
         </div>
