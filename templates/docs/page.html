@@ -40,7 +40,7 @@
           {%- endif %}
         </nav>
         {%- endif %}
-        <p class="edit"><a href="{{ config.extra.docs_source }}{% if page %}{{ page.components | last }}.md{% else %}README.md{% endif %}">Edit this page on GitHub</a></p>
+        <p class="page-info">Last updated on <time datetime="{{ current.extra.updated }}">{{ current.extra.updated | date(format="%-d %B %Y") }}</time>. <a href="{{ config.extra.issues }}">Report a problem with this page</a></p>
       </article>
     </div>
 {% endblock main %}

@@ -4,7 +4,8 @@ Source of [feedora.org](https://feedora.org): the homepage and the documentation
 
 - `templates/`: the pages' HTML (Tera templates): `base.html` (head, header, footer), `index.html` (the homepage), `docs/` (documentation pages), `404.html`.
 - `static/`: `_headers` (the response headers Cloudflare Pages adds: HSTS, a CSP that allows only the site's own files, and the usual hardening headers; a change to the site that needs an inline script or another origin must change it too), `site.css`, `copy.js` (the one optional script: Copy buttons on code), the favicon and the self-hosted Noto Sans font (SIL Open Font License, `static/fonts/OFL.txt`).
-- `content/docs/`: not stored here. The documentation is Markdown in the code repository's `docs/`; `tools/fetch_docs.py` copies it in before a build.
+- `content/docs/`: not stored here. The documentation is Markdown in the code repository's `docs/`; `tools/fetch_docs.py` copies it in before a build, with the day of each page's last commit, which the page shows.
+- `version.txt`: not stored here. `tools/fetch_docs.py` writes Feedora's version there, from the code repository's `backend/pyproject.toml`, and the home page shows it. Run the Deploy workflow after each release.
 - `static/layouts/1.json`: not stored here either. The deploy workflow copies the code repository's `backend/feedora/sources/layouts.json` there: where X and Facebook put their data in their pages. Installed Feedoras download it when one of them changes its page, so run the workflow after that file changes.
 
 The site makes no request to another site, sets no cookie and has no analytics.

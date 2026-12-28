@@ -23,5 +23,5 @@ theme = "github-dark"
 [extra]
 # Keep search engines away until the public release.
 noindex = true
-# Where the documentation comes from, for "Edit this page".
-docs_source = "https://github.com/feedoraorg/feedora/blob/main/docs/"
+# Where to report a problem with a page of the documentation.
+issues = "https://github.com/feedoraorg/feedora/issues/new/choose"

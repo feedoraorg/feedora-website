@@ -124,6 +124,9 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .lead { max-inline-size: var(--measure); margin-block-start: 1.25rem; color: var(--muted); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.6; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block-start: 2rem; }
 .hero .actions { justify-content: center; }
+.version { margin-block-start: 1.25rem; font-size: var(--small); }
+.version a { color: var(--muted); }
+.version a:hover { color: var(--accent-hover); }
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-block-size: 48px; min-inline-size: 13rem; padding: .7rem 1.25rem;
   border: 1px solid var(--strong-line); border-radius: var(--radius); color: var(--ink); font-weight: 600; text-decoration: none;
@@ -272,7 +275,7 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .page-end span { color: var(--muted); }
 .page-end strong { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .07em; }
 .page-end .next { margin-inline-start: auto; text-align: end; }
-.edit { margin-block-start: 2rem; color: var(--muted); font-size: var(--small); }
+.page-info { margin-block-start: 2rem; color: var(--muted); font-size: var(--small); }
 
 @media (forced-colors: active) {
   .button, .code .copy { border: 2px solid ButtonText; }

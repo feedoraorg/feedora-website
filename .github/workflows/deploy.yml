@@ -4,7 +4,8 @@ name: Deploy
 # project `feedora`. The documentation comes from the code repository's
 # `docs/` (private until 1.0), read with the FEEDORA_DOCS_TOKEN secret, with the
 # layouts of X and Facebook that installed Feedoras download when one of them
-# changes its page (/layouts/1.json): run this workflow after changing them.
+# changes its page (/layouts/1.json): run this workflow after changing them, and
+# after each release, since the home page shows Feedora's version.
 on:
   push:
     branches: [main]
@@ -35,6 +36,9 @@ jobs:
           repository: feedoraorg/feedora
           token: ${{ secrets.FEEDORA_DOCS_TOKEN }}
           path: feedora
+          # Each page shows the day of its last commit: every commit, without the old files.
+          fetch-depth: 0
+          filter: blob:none
           sparse-checkout: |
             docs
             backend/feedora/sources
@@ -48,7 +52,7 @@ jobs:
           cp feedora/backend/feedora/sources/layouts.json static/layouts/1.json
           "$RUNNER_TEMP/zola" build
       - name: Publish the site
-        uses: cloudflare/wrangler-action@v4.1.3
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
