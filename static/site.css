@@ -240,7 +240,8 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .docs-nav a { display: block; margin-inline-start: -1px; padding: .4rem 0 .4rem 1rem; border-inline-start: 2px solid transparent; color: var(--ink); text-decoration: none; }
 .docs-nav a:hover { color: var(--accent); }
 .docs-nav a[aria-current="page"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.docs-toc { margin-block-end: .5rem; border: 0; }
+.docs-nav a[aria-current="location"] { border-color: var(--accent); color: var(--accent); }
+.docs-nav .docs-toc { margin-block-end: .5rem; border: 0; }
 .docs-toc a { padding-block: .25rem; padding-inline-start: 1.75rem; color: var(--muted); }
 @media (min-width: 60rem) {
   .docs { grid-template-columns: 15rem minmax(0, 1fr); }
