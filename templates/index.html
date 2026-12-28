@@ -39,9 +39,9 @@
             <li><strong>Feeds.</strong> RSS, Atom and JSON Feed. Paste the address of a site and Feedora finds its feed.</li>
             <li><strong>Pages without a feed.</strong> An AI model writes the reading rules once and you check them. Later visits use no AI.</li>
             <li><strong>Videos and podcasts.</strong> YouTube channels and playlists with their transcripts, and podcasts, played in place.</li>
-            <li><strong>Social and forums.</strong> Facebook Pages, Hacker News, Lemmy and Discourse.</li>
+            <li><strong>Communities.</strong> Hacker News, Lemmy and Discourse.</li>
             <li><strong>Newsletters.</strong> Read from a folder of your own mailbox, with tracking pixels removed.</li>
-            <li><strong>Reddit, X, and sites you sign in to.</strong> They are read through an optional browser container. Feedora never sees or stores your passwords.</li>
+            <li><strong>Pages that need a full browser or a sign-in.</strong> They are read through an optional browser container, where the site’s terms allow it. Feedora never sees or stores your passwords.</li>
           </ul>
           <p class="note">See <a href="/docs/supported-sites/">every supported site</a>. Sources can be imported and exported as OPML.</p>
         </div>
@@ -309,11 +309,11 @@
         </ol>
         <div class="group">
           <h3>Optional: the signed-in browser</h3>
-          <p class="note">Some sites refuse feed readers, such as Reddit, or load their posts with JavaScript, such as X. Some also need you to sign in, for example to summarize a Reddit discussion. A second container, a Chromium that Feedora controls, reads them. Everything else works without it.</p>
+          <p class="note">Some pages load their articles with JavaScript, and some show them only once you sign in. A second container, a Chromium that Feedora controls, reads them. Everything else works without it.</p>
           <ul class="points">
             <li><strong>Add it.</strong> In the Compose file above, remove the <code>#</code> in front of the browser’s lines and of <code>browser-data</code>, then run <code>docker compose up -d</code> again. Feedora finds it by itself.</li>
-            <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. A public subreddit or an X account needs no sign-in.</li>
-            <li><strong>What it needs.</strong> About 1&nbsp;GB more disk space, and up to 1&nbsp;GB more memory while it reads a page. Plan for 4&nbsp;GB of RAM in total. Reddit also needs an AI provider.</li>
+            <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. Check first that the site’s terms allow reading it with a program.</li>
+            <li><strong>What it needs.</strong> About 1&nbsp;GB more disk space, and up to 1&nbsp;GB more memory while it reads a page. Plan for 4&nbsp;GB of RAM in total.</li>
             <li><strong>Your sign-ins.</strong> They stay in the browser’s own volume. Feedora never sees or stores a password or a cookie.</li>
           </ul>
           <p class="note"><a href="{{ get_url(path='@/docs/signed-in-browser.md') }}">More about the signed-in browser</a></p>
