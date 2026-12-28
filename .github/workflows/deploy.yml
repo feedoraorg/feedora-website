@@ -2,10 +2,8 @@ name: Deploy
 
 # feedora.org: the site built with Zola and published to the Cloudflare Pages
 # project `feedora`. The documentation comes from the code repository's
-# `docs/` (private until 1.0), read with the FEEDORA_DOCS_TOKEN secret, with the
-# layouts of X and Facebook that installed Feedoras download when one of them
-# changes its page (/layouts/1.json): run this workflow after changing them, and
-# after each release, since the home page shows Feedora's version.
+# `docs/` (private until 1.0), read with the FEEDORA_DOCS_TOKEN secret. Run
+# this workflow after each release, since the home page shows Feedora's version.
 on:
   push:
     branches: [main]
@@ -39,17 +37,17 @@ jobs:
           # Each page shows the day of its last commit: every commit, without the old files.
           fetch-depth: 0
           filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            docs
-            backend/feedora/sources
+            /docs/
+            /CHANGELOG.md
+            /backend/pyproject.toml
       - name: Build the site
         run: |
           curl -fsSL -o "$RUNNER_TEMP/zola.tar.gz" "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
           echo "${ZOLA_SHA256}  $RUNNER_TEMP/zola.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/zola.tar.gz" -C "$RUNNER_TEMP" zola
           python3 tools/fetch_docs.py feedora/docs
-          mkdir -p static/layouts
-          cp feedora/backend/feedora/sources/layouts.json static/layouts/1.json
           "$RUNNER_TEMP/zola" build
       - name: Publish the site
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
