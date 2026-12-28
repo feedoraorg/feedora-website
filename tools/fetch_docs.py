@@ -6,7 +6,8 @@ the others as "page.md". Zola needs the section index named _index.md and intern
 links written as "@/docs/page.md", so this copies the files and rewrites those two
 things. It adds what the site shows: `extra.updated` in each page's front matter, the
 day of the last commit that changed it (it needs the file's history: a full clone, not
-a shallow one), and version.txt, the version in the repository's backend/pyproject.toml.
+a shallow one), version.txt, the version in the repository's backend/pyproject.toml, and
+released.txt, the day that version has in CHANGELOG.md.
 
 Usage: python3 tools/fetch_docs.py ../feedora/docs
 """
@@ -30,9 +31,20 @@ def last_change(path: Path) -> str:
     return day
 
 
+def release_day(changelog: Path, version: str) -> str:
+    """The day of the release, from its "## X.Y.Z - YYYY-MM-DD" heading."""
+    heading = re.search(rf"^## {re.escape(version)} - (\d{{4}}-\d\d-\d\d)$", changelog.read_text(), re.MULTILINE)
+    if not heading:
+        sys.exit(f"{changelog} has no dated heading for version {version}.")
+    return heading[1]
+
+
 def main(source: Path, target: Path) -> None:
     project = tomllib.loads((source.parent / "backend/pyproject.toml").read_text())
-    (target.parent.parent / "version.txt").write_text(project["project"]["version"] + "\n")
+    version = project["project"]["version"]
+    released = release_day(source.parent / "CHANGELOG.md", version)
+    (target.parent.parent / "version.txt").write_text(version + "\n")
+    (target.parent.parent / "released.txt").write_text(released + "\n")
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
