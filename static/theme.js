@@ -35,14 +35,18 @@ function showTheme(theme) {
   if (button) button.title = button.ariaLabel = `Theme: ${theme}`;
 }
 
-/** Shows a theme in a circle that grows from the button (site.css stops the browser's own fade). */
-async function reveal(theme, button) {
+let transition; // the last reveal
+
+/** Shows the chosen theme in a circle that grows from the button (site.css stops the browser's own fade). */
+async function reveal(button) {
   const box = button.getBoundingClientRect();
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   try {
-    await document.startViewTransition(() => showTheme(theme)).ready;
+    // The choice at that moment: a later press may already have changed it.
+    transition = document.startViewTransition(() => showTheme(theme));
+    await transition.ready;
   } catch {
     return; // skipped, by a second click for example: the theme has changed all the same
   }
@@ -65,8 +69,16 @@ document.addEventListener('click', ({ target }) => {
   else theme = systemTheme();
   saveTheme(theme);
   const after = theme === 'system' ? systemTheme() : theme;
-  if (after !== before && document.startViewTransition && !reducedMotion.matches) reveal(theme, button);
+  if (after !== before && document.startViewTransition && !reducedMotion.matches) reveal(button);
   else showTheme(theme);
+});
+
+// During a reveal the browser gives every click to the page's root: end the reveal, and pass the click on.
+document.addEventListener('click', (event) => {
+  if (event.target !== root) return;
+  transition?.skipTransition();
+  const meant = document.elementFromPoint(event.clientX, event.clientY)?.closest('a, button');
+  meant?.dispatchEvent(new MouseEvent('click', event));
 });
 
 // The button's name, once it is there. Also when the Back button brings back a page left before the last choice.

@@ -114,8 +114,7 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .theme:hover { color: var(--accent); }
 /* Its icon is the choice: a half circle for system, a sun for light, a moon for dark. */
 :root:not([data-theme]) .theme :is(.light, .dark), :root[data-theme="light"] .theme :is(.system, .dark), :root[data-theme="dark"] .theme :is(.system, .light) { display: none; }
-/* The new theme spreads from the button (theme.js), without the browser's fade; the page takes clicks meanwhile. */
-::view-transition { pointer-events: none; }
+/* The new theme spreads from the button (theme.js), without the browser's fade. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* Small phones: tighter, to stay on one line. Below 22.5rem the links take a second line, under the logo and the theme. */
 @media (max-width: 24.99rem) {
