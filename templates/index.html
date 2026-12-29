@@ -234,8 +234,16 @@
             <dd>No telemetry, no analytics, no update checks. Feedora never contacts feedora.org. It connects only to your sources and the pages they link to, to the AI providers you choose and, once, to Hugging Face to download its local model.</dd>
           </div>
           <div>
+            <dt>Your network</dt>
+            <dd>Feedora refuses feeds and pages at private or local addresses, so a source can’t reach the other machines on your network.</dd>
+          </div>
+          <div>
+            <dt>Safe reading</dt>
+            <dd>A strict security policy lets your browser run only Feedora’s own scripts, never one from an article.</dd>
+          </div>
+          <div>
             <dt>One folder</dt>
-            <dd>Articles, settings and history are one SQLite database in <code>/data</code>, next to the model. To back up everything, stop Feedora and copy the folder.</dd>
+            <dd>Articles, settings and history are one SQLite database in <code>/data</code>, next to the model. To back up everything, stop Feedora and copy the folder. Before an upgrade changes the database, Feedora copies it.</dd>
           </div>
           <div>
             <dt>Yours to take</dt>
@@ -318,6 +326,7 @@
             <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. Check first that the site’s terms allow reading it with a program.</li>
             <li><strong>What it needs.</strong> About 1&nbsp;GB more disk space, and up to 1&nbsp;GB more memory while it reads a page. Plan for 4&nbsp;GB of RAM in total.</li>
             <li><strong>Your sign-ins.</strong> They stay in the browser’s own volume. Feedora never sees or stores a password or a cookie.</li>
+            <li><strong>Updates.</strong> A new image is made when Debian ships a newer Chromium, checked daily. <code>docker compose pull</code> fetches it.</li>
           </ul>
           <p class="note"><a href="{{ get_url(path='@/docs/signed-in-browser.md') }}">More about the signed-in browser&nbsp;<span aria-hidden="true">→</span></a></p>
         </div>
@@ -343,8 +352,12 @@
               <dd>SQLite, with its built-in full-text search.</dd>
             </div>
             <div>
+              <dt>Container</dt>
+              <dd>Runs without root, and holds no setuid or setgid file.</dd>
+            </div>
+            <div>
               <dt>Interface</dt>
-              <dd>TypeScript, React and plain CSS, with React Aria for accessibility.</dd>
+              <dd>TypeScript, React and plain CSS, with React Aria for accessibility. Served as static files: no Node.js on your server.</dd>
             </div>
             <div>
               <dt>Browsers</dt>
