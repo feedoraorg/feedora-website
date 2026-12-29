@@ -31,16 +31,16 @@
         {%- if page %}
         <nav class="page-end" aria-label="Previous and next pages">
           {%- if page.lower %}
-          <a class="previous" href="{{ page.lower.permalink }}" rel="prev"><span>Previous</span> <strong>{{ page.lower.title }}</strong></a>
+          <a class="previous" href="{{ page.lower.permalink }}" rel="prev"><span><span aria-hidden="true">←</span> Previous</span> <strong>{{ page.lower.title }}</strong></a>
           {%- else %}
-          <a class="previous" href="{{ docs.permalink }}" rel="prev"><span>Previous</span> <strong>Overview</strong></a>
+          <a class="previous" href="{{ docs.permalink }}" rel="prev"><span><span aria-hidden="true">←</span> Previous</span> <strong>Overview</strong></a>
           {%- endif %}
           {%- if page.higher %}
-          <a class="next" href="{{ page.higher.permalink }}" rel="next"><span>Next</span> <strong>{{ page.higher.title }}</strong></a>
+          <a class="next" href="{{ page.higher.permalink }}" rel="next"><span>Next <span aria-hidden="true">→</span></span> <strong>{{ page.higher.title }}</strong></a>
           {%- endif %}
         </nav>
         {%- endif %}
-        <p class="page-info">Last updated on <time datetime="{{ current.extra.updated }}">{{ current.extra.updated | date(format="%-d %B %Y") }}</time>. <a href="{{ config.extra.issues }}">Report a problem with this page</a>.</p>
+        <p class="page-info">Last updated on <time datetime="{{ current.extra.updated }}">{{ current.extra.updated | date(format="%-d %B %Y") }}</time>. <a href="{{ config.extra.issues }}">Report a problem with this page&nbsp;<span aria-hidden="true">→</span></a></p>
       </article>
     </div>
 {% endblock main %}

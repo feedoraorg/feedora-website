@@ -18,7 +18,7 @@ if (navigator.clipboard) {
     button.textContent = 'Copy';
     button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(block.querySelector('code').textContent);
+        await navigator.clipboard.writeText(block.querySelector('code').innerText);
         button.textContent = status.textContent = 'Copied';
       } catch {
         status.textContent = 'Copy failed: select the text instead';

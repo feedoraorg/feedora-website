@@ -62,8 +62,9 @@ h1 { font-size: var(--h1); line-height: 1.08; letter-spacing: -.03em; }
 h2 { font-size: var(--h2); line-height: 1.15; letter-spacing: -.025em; }
 h3 { font-size: var(--h3); line-height: 1.35; letter-spacing: -.01em; }
 p, li, dd { text-wrap: pretty; }
-a { color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .2em; }
-a:hover { color: var(--accent-hover); text-decoration-thickness: .12em; }
+/* A soft line under links, full on hover. */
+a { color: var(--accent); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: .07em; text-underline-offset: .2em; }
+a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 /* The header and the section heading stay in view: jumps and keyboard focus stop below them. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 [id] { scroll-margin-block-start: var(--bar); }
@@ -126,7 +127,10 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 
 /* Hero: everything on one centred axis. */
 .hero { display: grid; justify-items: center; padding-block: clamp(2.5rem, 1rem + 5vw, 5rem) var(--section); text-align: center; }
-.mark { display: block; inline-size: clamp(9rem, 6rem + 12vw, 14rem); block-size: auto; margin-block-end: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.mark { display: block; inline-size: clamp(9rem, 6rem + 12vw, 14rem); block-size: auto; }
+.logo { position: relative; margin-block-end: clamp(2rem, 1.5rem + 2vw, 3rem); }
+/* Over the logo, added by replay.js. */
+.replay { position: absolute; inset: 0; padding: 0; border: 0; border-radius: 22%; background: none; cursor: pointer; }
 .hero h1 { max-inline-size: 20ch; }
 .lead { max-inline-size: var(--measure); margin-block-start: 1.25rem; color: var(--muted); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.6; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block-start: 2rem; }
@@ -206,6 +210,12 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .steps h4 { margin: 0; font-size: inherit; font-weight: 600; }
 .steps :is(h3, h4) + p, .steps .code { margin-block-start: .5rem; }
 .code { position: relative; }
+/* The Compose file's box: the signed-in browser's lines show, and are copied, only when it is ticked. */
+.choice { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; margin-block-start: .5rem; }
+.with { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 44px; color: var(--ink); cursor: pointer; }
+.with input { inline-size: 1.125rem; block-size: 1.125rem; margin: 0; accent-color: var(--accent); }
+.opt { display: none; }
+.steps li:has(.with input:checked) .opt { display: inline; }
 .code pre {
   padding: 1rem 1.125rem; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--panel); line-height: 1.6; tab-size: 2;
@@ -281,7 +291,8 @@ code, pre { font-family: var(--font-mono); font-size: .875em; }
 .page-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-block-start: 3rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); font-size: var(--small); }
 .page-end a { display: inline-flex; flex-direction: column; min-block-size: 44px; text-decoration: none; }
 .page-end span { color: var(--muted); }
-.page-end strong { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .07em; }
+.page-end strong { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .07em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.page-end a:hover strong { text-decoration-color: currentColor; }
 .page-end .next { margin-inline-start: auto; text-align: end; }
 .page-info { margin-block-start: 2rem; color: var(--muted); font-size: var(--small); }
 
