@@ -1,9 +1,9 @@
 name: Deploy
 
 # feedora.org: the site built with Zola and published to the Cloudflare Pages
-# project `feedora`. The documentation comes from the code repository's
-# `docs/`. Run this workflow after each release, since the home page shows
-# Feedora's version.
+# project `feedora`. The documentation and the version shown come from the code
+# repository's latest release, so the site never describes an unreleased
+# feature. Run this workflow after each release.
 on:
   push:
     branches: [main]
@@ -28,10 +28,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: The documentation, from the code repository
+      - name: The code repository's latest release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo feedoraorg/feedora --json tagName --jq .tagName)
+          echo "The guides of $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: The documentation of that release
         uses: actions/checkout@v7
         with:
           repository: feedoraorg/feedora
+          ref: ${{ steps.release.outputs.tag }}
           path: feedora
           # Each page shows the day of its last commit: every commit, without the old files.
           fetch-depth: 0
