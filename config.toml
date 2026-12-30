@@ -21,7 +21,5 @@ style = "class"
 theme = "github-dark"
 
 [extra]
-# Keep search engines away until the public release.
-noindex = true
 # Where to report a problem with a page of the documentation.
 issues = "https://github.com/feedoraorg/feedora/issues/new/choose"
