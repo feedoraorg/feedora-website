@@ -18,3 +18,7 @@ python3 tools/fetch_docs.py ../feedora/docs
 zola serve      # preview at http://127.0.0.1:1111, reloads on save
 zola build      # the site in public/
 ```
+
+## License
+
+Free software under the [GNU Affero General Public License v3.0](LICENSE), like Feedora itself. The Noto Sans font keeps its own license, the [SIL Open Font License](static/fonts/OFL.txt).
