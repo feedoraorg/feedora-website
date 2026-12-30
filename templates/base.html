@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if config.extra.noindex %}  <meta name="robots" content="noindex, nofollow">
-{% endif %}  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fdfcf9" data-scheme="light" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161616" data-scheme="dark" media="(prefers-color-scheme: dark)">
