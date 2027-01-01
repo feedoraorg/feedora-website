@@ -2,6 +2,7 @@
 const root = document.documentElement;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(pointer: coarse)');
 
 function savedTheme() {
   try {
@@ -69,7 +70,9 @@ document.addEventListener('click', ({ target }) => {
   else theme = systemTheme();
   saveTheme(theme);
   const after = theme === 'system' ? systemTheme() : theme;
-  if (after !== before && document.startViewTransition && !reducedMotion.matches) reveal(button);
+  // A phone's browser hides the top bar and moves a scrolled page for the length of a view transition: switch at once there.
+  const jumps = touch.matches && scrollY > 0;
+  if (after !== before && document.startViewTransition && !reducedMotion.matches && !jumps) reveal(button);
   else showTheme(theme);
 });
 
