@@ -20,7 +20,7 @@
         </svg>
       </div>
       <h1 id="hero-title">A personal, <span class="nowrap">self-hosted</span> news reader</h1>
-      <p class="lead">Feedora collects your feeds, sites, newsletters and podcasts, keeps the full text of every article, and uses AI to sort, summarize, translate and read them aloud. Free and open source.</p>
+      <p class="lead">Feedora collects your RSS feeds, sites, newsletters and podcasts, keeps the full text of your articles, and uses AI to sort, summarize, translate and read them aloud. Free and open source.</p>
       <div class="actions">
         <a class="button" href="https://demo.feedora.org">Try the demo</a>
         <a class="button" href="#install">Install with Docker</a>
@@ -32,7 +32,7 @@
     <section class="section wrap" id="features" aria-labelledby="features-title">
       <header>
         <h2 id="features-title">Features</h2>
-        <p class="intro">A web app for your computer and your phone. It does what a feed reader does, and works with the full text of every article.</p>
+        <p class="intro">A web app for your computer and your phone. It does what a feed reader does, and works with the full text of your articles.</p>
       </header>
       <div class="content">
         <div class="group">
@@ -42,8 +42,8 @@
             <li><strong>Pages without a feed.</strong> An AI model writes the reading rules once and you check them. Later visits use no AI.</li>
             <li><strong>Videos and podcasts.</strong> YouTube channels and playlists with their transcripts, and podcasts, played in place.</li>
             <li><strong>Communities.</strong> Hacker News, Lemmy, Discourse and more.</li>
-            <li><strong>Newsletters.</strong> Read from a folder of your own mailbox, with tracking pixels removed.</li>
-            <li><strong>Pages that need a full browser or a sign-in.</strong> They are read through an optional browser container, where the site’s terms allow it. Feedora never sees or stores your passwords.</li>
+            <li><strong>Newsletters.</strong> Read from a folder of your own mailbox, with the tracking pixels it recognizes removed.</li>
+            <li><strong>Pages that need a full browser or a sign-in.</strong> They are read through an optional browser container, where the site’s terms allow it. Feedora never stores what you type there.</li>
           </ul>
           <p class="note">See <a href="/docs/supported-sites/">every supported site</a>. Sources can be imported and exported as OPML.</p>
         </div>
@@ -231,7 +231,7 @@
         <dl class="facts">
           <div>
             <dt>No tracking</dt>
-            <dd>No telemetry, no analytics, no update checks. Feedora never contacts feedora.org. It connects only to your sources and the pages they link to, to the AI providers you choose and, once, to Hugging Face to download its local model.</dd>
+            <dd>No telemetry, no analytics, no update checks. Feedora never contacts feedora.org. It connects only to your sources and the pages they link to, to the AI providers you choose and, once, to Hugging Face to download its local model. When you open an article, your browser loads its pictures from their own sites.</dd>
           </div>
           <div>
             <dt>Your network</dt>
@@ -338,7 +338,7 @@
             <li><strong>Add it.</strong> Tick “Add the signed-in browser” above the Compose file, save the file again, then run <code>docker compose up -d</code>. Feedora finds the browser by itself.</li>
             <li><strong>Sign in.</strong> In Feedora’s settings, open the site and sign in as usual. Check first that the site’s terms allow reading it with a program.</li>
             <li><strong>What it needs.</strong> About 1&nbsp;GB more disk space, and up to 1&nbsp;GB more memory while it reads a page. Plan for 4&nbsp;GB of RAM in total.</li>
-            <li><strong>Your sign-ins.</strong> They stay in the browser’s own volume. Feedora never sees or stores a password or a cookie.</li>
+            <li><strong>Your sign-ins.</strong> They stay in the browser’s own volume. What you type passes through Feedora to that browser, and is never stored.</li>
             <li><strong>Updates.</strong> A new image is made when Debian ships a newer Chromium, checked daily. <code>docker compose pull</code> fetches it.</li>
           </ul>
           <p class="note"><a href="{{ get_url(path='@/docs/signed-in-browser.md') }}">More about the signed-in browser&nbsp;<span aria-hidden="true">→</span></a></p>
