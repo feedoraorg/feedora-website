@@ -277,7 +277,7 @@
     <span class="k">container_name</span><span class="p">:</span> <span class="s">feedora</span>
     <span class="k">restart</span><span class="p">:</span> <span class="s">unless-stopped</span>
     <span class="k">ports</span><span class="p">:</span>
-      <span class="p">-</span> <span class="s">"127.0.0.1:7755:7755"</span>
+      <span class="p">-</span> <span class="s">"7755:7755"</span>
 <span class="rec">    <span class="k">logging</span><span class="p">:</span>
       <span class="k">driver</span><span class="p">:</span> <span class="s">local</span>  <span class="p"># limits the size of the logs</span>
     <span class="k">read_only</span><span class="p">:</span> <span class="s">true</span>  <span class="p"># the app cannot change its own files</span>
@@ -315,6 +315,7 @@
           <li>
             <div>
               <h3>Start it</h3>
+              <p>On a server reachable from the internet, such as a VPS, <a href="/docs/reverse-proxy/#close-the-port-on-a-public-server">close the port</a> first.</p>
               <div class="code">
                 <pre tabindex="0" role="region" aria-label="Start command"><code><span class="k">docker</span> compose up <span class="s">-d</span></code></pre>
               </div>
